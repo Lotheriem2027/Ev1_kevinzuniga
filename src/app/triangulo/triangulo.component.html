@@ -1,0 +1,49 @@
+<!-- Tarjeta con información e imagen del triángulo -->
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>Triángulo</ion-card-title>
+    <ion-card-subtitle>Perímetro</ion-card-subtitle>
+  </ion-card-header>
+
+  <ion-card-content>
+    <p>El perímetro de un triángulo se obtiene sumando las medidas de sus tres lados.</p>
+    <ion-img src="assets/triangulo.png"></ion-img>
+  </ion-card-content>
+</ion-card>
+
+<!-- Campo numérico para ingresar la medida del lado A -->
+<ion-input
+  type="number"
+  label="Lado A (cm)"
+  labelPlacement="stacked"
+  fill="solid"
+  [(ngModel)]="ladoA">
+</ion-input>
+
+<!-- Campo numérico para ingresar la medida del lado B -->
+<ion-input
+  type="number"
+  label="Lado B (cm)"
+  labelPlacement="stacked"
+  fill="solid"
+  [(ngModel)]="ladoB">
+</ion-input>
+
+<!-- Campo numérico para ingresar la medida del lado C -->
+<ion-input
+  type="number"
+  label="Lado C (cm)"
+  labelPlacement="stacked"
+  fill="solid"
+  [(ngModel)]="ladoC">
+</ion-input>
+
+<!-- Botón que ejecuta el cálculo del perímetro -->
+<ion-button (click)="calcularPerimetro()">
+  Calcular el perímetro
+</ion-button>
+
+<!-- Muestra el resultado después de presionar el botón -->
+<ion-text *ngIf="mostrarResultado">
+  <p>El perímetro es {{ perimetro.toFixed(2) }} cm</p>
+</ion-text>

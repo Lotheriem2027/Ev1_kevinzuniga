@@ -1,0 +1,22 @@
+<!-- Encabezado de la aplicación -->
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Figuras geométricas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- Selector para elegir la figura geométrica -->
+  <ion-select label="Figura geométrica" [(ngModel)]="figura">
+    <ion-select-option value="circulo">Círculo</ion-select-option>
+    <ion-select-option value="triangulo">Triángulo</ion-select-option>
+  </ion-select>
+
+  <!-- Muestra el componente círculo cuando se selecciona esta opción -->
+  <app-circulo *ngIf="figura == 'circulo'"></app-circulo>
+
+  <!-- Muestra el componente triángulo cuando se selecciona esta opción -->
+  <app-triangulo *ngIf="figura == 'triangulo'"></app-triangulo>
+
+</ion-content>
